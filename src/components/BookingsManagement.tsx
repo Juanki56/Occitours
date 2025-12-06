@@ -59,7 +59,7 @@ import {
 } from './ui/select';
 import { Label } from './ui/label';
 import { Textarea } from './ui/textarea';
-import { toast } from 'sonner@2.0.3';
+import { toast } from 'sonner';
 import { mockBookings } from '../utils/adminMockData';
 
 export function BookingsManagement() {
@@ -558,7 +558,7 @@ export function BookingsManagement() {
                     <Label htmlFor="create-clientSearch">Buscar cliente (por nombre o cédula) *</Label>
                     <Select 
                       value={formData.clientId} 
-                      onValueChange={(value) => {
+                      onValueChange={(value: string) => {
                         const client = mockClients.find(c => c.id === value);
                         setFormData({ 
                           ...formData, 
@@ -629,7 +629,7 @@ export function BookingsManagement() {
                   </div>
                   <div>
                     <Label htmlFor="create-tourName">Nombre del tour o finca *</Label>
-                    <Select value={formData.routeId || formData.farmId} onValueChange={(value) => {
+                    <Select value={formData.routeId || formData.farmId} onValueChange={(value: string) => {
                       if (mockRoutes.find(r => r.id === value)) {
                         setFormData({ ...formData, routeId: value, farmId: '' });
                       } else if (mockFarms.find(f => f.id === value)) {
@@ -941,7 +941,7 @@ export function BookingsManagement() {
                   </div>
                   <div>
                     <Label htmlFor="edit-packageName">Nombre del paquete / tour / finca *</Label>
-                    <Select value={formData.routeId || formData.farmId} onValueChange={(value) => {
+                    <Select value={formData.routeId || formData.farmId} onValueChange={(value: string) => {
                       if (mockRoutes.find(r => r.id === value)) {
                         setFormData({ ...formData, routeId: value, farmId: '' });
                       } else if (mockFarms.find(f => f.id === value)) {

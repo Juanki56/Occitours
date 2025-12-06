@@ -234,7 +234,7 @@ export function ServiceManagement() {
           
           <div className="space-y-2">
             <Label htmlFor="category">Categoría *</Label>
-            <Select value={formData.category} onValueChange={(value) => setFormData(prev => ({ ...prev, category: value }))}>
+            <Select value={formData.category} onValueChange={(value: string) => setFormData(prev => ({ ...prev, category: value }))}>
               <SelectTrigger>
                 <SelectValue placeholder="Selecciona categoría" />
               </SelectTrigger>
@@ -559,7 +559,7 @@ export function ServiceManagement() {
           isOpen={showViewModal}
           onClose={() => setShowViewModal(false)}
           data={selectedService}
-          type="service"
+          type="user"
         />
       )}
 
@@ -569,8 +569,9 @@ export function ServiceManagement() {
           isOpen={showDeleteModal}
           onClose={() => setShowDeleteModal(false)}
           onConfirm={deleteData.onConfirm}
+          title="Eliminar Servicio"
+          description={`¿Estás seguro de que deseas eliminar el servicio "${deleteData.item.name}"? Esta acción no se puede deshacer.`}
           itemName={deleteData.item.name}
-          itemType={deleteData.type}
         />
       )}
     </div>

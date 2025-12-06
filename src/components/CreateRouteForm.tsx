@@ -313,7 +313,7 @@ export function CreateRouteForm({
 
               <div className="space-y-2">
                 <Label htmlFor="difficulty">Dificultad *</Label>
-                <Select value={formData.difficulty} onValueChange={(value) => handleInputChange('difficulty', value)}>
+                <Select value={formData.difficulty} onValueChange={(value: string) => handleInputChange('difficulty', value)}>
                   <SelectTrigger>
                     <SelectValue placeholder="Selecciona la dificultad" />
                   </SelectTrigger>

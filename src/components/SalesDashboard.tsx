@@ -127,7 +127,7 @@ export function SalesDashboard({ salesData }: SalesDashboardProps) {
     }
   ];
 
-  const KPICard = ({ kpi }) => {
+  const KPICard = ({ kpi }: { kpi: typeof salesKPIs[0] }) => {
     const Icon = kpi.icon;
     const TrendIcon = kpi.trend === 'up' ? ArrowUpRight : ArrowDownRight;
     

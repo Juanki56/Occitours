@@ -15,19 +15,19 @@ import { RoutesPage } from './components/RoutesPage';
 import { RouteDetailPage } from './components/RouteDetailPage';
 import { FarmsPage } from './components/FarmsPage';
 import { FarmDetailPage } from './components/FarmDetailPage';
-import { PackagesPage } from './components/PackagesPage';
-import { PackageDetailPage } from './components/PackageDetailPage';
+// import { PackagesPage } from './components/PackagesPage';
+// import { PackageDetailPage } from './components/PackageDetailPage';
 import { UserProfile } from './components/UserProfile';
 import { ProgrammingManagement } from './components/ProgrammingManagement';
 import { ServicesProvider } from './hooks/useServices';
 // Mock authentication system
 const mockAuth = {
   users: {
-    'admin@occitours.com': { id: '1', name: 'Administrador Principal', email: 'admin@occitours.com', role: 'admin', password: 'password123' },
-    'asesor@occitours.com': { id: '2', name: 'Ana García Asesor', email: 'asesor@occitours.com', role: 'advisor', password: 'password123' },
-    'guia@occitours.com': { id: '3', name: 'Carlos Ruiz Guía', email: 'guia@occitours.com', role: 'guide', password: 'password123' },
-    'cliente@occitours.com': { id: '4', name: 'María López Cliente', email: 'cliente@occitours.com', role: 'client', password: 'password123' }
-  },
+    'admin@occitours.com': { id: '1', name: 'Administrador Principal', email: 'admin@occitours.com', role: 'admin' as const, password: 'password123' },
+    'asesor@occitours.com': { id: '2', name: 'Ana García Asesor', email: 'asesor@occitours.com', role: 'advisor' as const, password: 'password123' },
+    'guia@occitours.com': { id: '3', name: 'Carlos Ruiz Guía', email: 'guia@occitours.com', role: 'guide' as const, password: 'password123' },
+    'cliente@occitours.com': { id: '4', name: 'María López Cliente', email: 'cliente@occitours.com', role: 'client' as const, password: 'password123' }
+  } as { [key: string]: { id: string; name: string; email: string; role: 'admin' | 'advisor' | 'guide' | 'client'; password: string } },
 
   // Load users from localStorage on init
   init() {

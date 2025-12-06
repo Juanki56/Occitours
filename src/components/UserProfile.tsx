@@ -13,7 +13,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, Di
 import { Separator } from './ui/separator';
 import { useAuth } from '../App';
 import { ImageWithFallback } from './figma/ImageWithFallback';
-import { toast } from 'sonner@2.0.3';
+import { toast } from 'sonner';
 import { ClientSalesTab, ClientPaymentsTab } from './ClientSalesAndPayments';
 
 interface Booking {
@@ -568,7 +568,7 @@ export function UserProfile({ onClose }: UserProfileProps) {
                         </div>
                         <Switch
                           checked={privacySettings.shareBookingHistory}
-                          onCheckedChange={(checked) => setPrivacySettings(prev => ({ ...prev, shareBookingHistory: checked }))}
+                          onCheckedChange={(checked: boolean) => setPrivacySettings(prev => ({ ...prev, shareBookingHistory: checked }))}
                         />
                       </div>
                       
@@ -579,7 +579,7 @@ export function UserProfile({ onClose }: UserProfileProps) {
                         </div>
                         <Switch
                           checked={privacySettings.allowDataCollection}
-                          onCheckedChange={(checked) => setPrivacySettings(prev => ({ ...prev, allowDataCollection: checked }))}
+                          onCheckedChange={(checked: boolean) => setPrivacySettings(prev => ({ ...prev, allowDataCollection: checked }))}
                         />
                       </div>
                       
@@ -617,7 +617,7 @@ export function UserProfile({ onClose }: UserProfileProps) {
                       </div>
                       <Switch
                         checked={notificationSettings.emailNotifications}
-                        onCheckedChange={(checked) => setNotificationSettings(prev => ({ ...prev, emailNotifications: checked }))}
+                        onCheckedChange={(checked: boolean) => setNotificationSettings(prev => ({ ...prev, emailNotifications: checked }))}
                       />
                     </div>
                     
@@ -631,7 +631,7 @@ export function UserProfile({ onClose }: UserProfileProps) {
                       </div>
                       <Switch
                         checked={notificationSettings.pushNotifications}
-                        onCheckedChange={(checked) => setNotificationSettings(prev => ({ ...prev, pushNotifications: checked }))}
+                        onCheckedChange={(checked: boolean) => setNotificationSettings(prev => ({ ...prev, pushNotifications: checked }))}
                       />
                     </div>
                     
@@ -645,7 +645,7 @@ export function UserProfile({ onClose }: UserProfileProps) {
                       </div>
                       <Switch
                         checked={notificationSettings.smsNotifications}
-                        onCheckedChange={(checked) => setNotificationSettings(prev => ({ ...prev, smsNotifications: checked }))}
+                        onCheckedChange={(checked: boolean) => setNotificationSettings(prev => ({ ...prev, smsNotifications: checked }))}
                       />
                     </div>
                   </div>
@@ -673,7 +673,7 @@ export function UserProfile({ onClose }: UserProfileProps) {
                       </div>
                       <Switch
                         checked={notificationSettings.bookingUpdates}
-                        onCheckedChange={(checked) => setNotificationSettings(prev => ({ ...prev, bookingUpdates: checked }))}
+                        onCheckedChange={(checked: boolean) => setNotificationSettings(prev => ({ ...prev, bookingUpdates: checked }))}
                       />
                     </div>
                     
@@ -684,7 +684,7 @@ export function UserProfile({ onClose }: UserProfileProps) {
                       </div>
                       <Switch
                         checked={notificationSettings.promotionsOffers}
-                        onCheckedChange={(checked) => setNotificationSettings(prev => ({ ...prev, promotionsOffers: checked }))}
+                        onCheckedChange={(checked: boolean) => setNotificationSettings(prev => ({ ...prev, promotionsOffers: checked }))}
                       />
                     </div>
                     
@@ -695,7 +695,7 @@ export function UserProfile({ onClose }: UserProfileProps) {
                       </div>
                       <Switch
                         checked={notificationSettings.marketingEmails}
-                        onCheckedChange={(checked) => setNotificationSettings(prev => ({ ...prev, marketingEmails: checked }))}
+                        onCheckedChange={(checked: boolean) => setNotificationSettings(prev => ({ ...prev, marketingEmails: checked }))}
                       />
                     </div>
                   </div>

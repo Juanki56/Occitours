@@ -68,11 +68,11 @@ import { toast } from 'sonner';
 export function AdminDashboardImproved() {
   const { getAllUsers, updateUserRole } = useAuth();
   const [activeTab, setActiveTab] = useState('overview');
-  const [users, setUsers] = useState([]);
-  const [tours, setTours] = useState([]);
-  const [farms, setFarms] = useState([]);
-  const [bookings, setBookings] = useState([]);
-  const [routes, setRoutes] = useState([]);
+  const [users, setUsers] = useState<any[]>([]);
+  const [tours, setTours] = useState<any[]>([]);
+  const [farms, setFarms] = useState<any[]>([]);
+  const [bookings, setBookings] = useState<any[]>([]);
+  const [routes, setRoutes] = useState<any[]>([]);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   
   // Modal states
@@ -474,7 +474,7 @@ export function AdminDashboardImproved() {
     setBookings(prev => prev.filter(booking => booking.id !== bookingId));
   };
 
-  const StatCard = ({ stat }) => {
+  const StatCard = ({ stat }: { stat: any }) => {
     const Icon = stat.icon;
     return (
       <Card className="border-0 shadow-sm hover:shadow-md transition-shadow">
@@ -642,6 +642,7 @@ export function AdminDashboardImproved() {
       {/* Modals */}
       {showCreateUser && (
         <CreateUserForm 
+          isOpen={showCreateUser}
           onClose={() => setShowCreateUser(false)}
           onUserCreated={handleUserCreated}
         />
@@ -649,6 +650,7 @@ export function AdminDashboardImproved() {
 
       {showCreateTour && (
         <CreateTourForm 
+          isOpen={showCreateTour}
           onClose={handleCloseTourForm}
           onTourCreated={handleTourCreated}
           onTourUpdated={handleTourUpdated}
@@ -658,6 +660,7 @@ export function AdminDashboardImproved() {
 
       {showCreateFarm && (
         <CreateFarmForm 
+          isOpen={showCreateFarm}
           onClose={() => setShowCreateFarm(false)}
           onFarmCreated={handleFarmCreated}
         />
@@ -665,14 +668,15 @@ export function AdminDashboardImproved() {
 
       {showCreateBooking && (
         <CreateBookingForm 
+          isOpen={showCreateBooking}
           onClose={() => setShowCreateBooking(false)}
           onBookingCreated={handleBookingCreated}
-          tours={tours}
         />
       )}
 
       {showCreateRoute && (
         <CreateRouteForm 
+          isOpen={showCreateRoute}
           onClose={handleCloseRouteForm}
           onRouteCreated={handleRouteCreated}
           onRouteUpdated={handleRouteUpdated}
@@ -694,8 +698,9 @@ export function AdminDashboardImproved() {
           isOpen={showDeleteModal}
           onClose={() => setShowDeleteModal(false)}
           onConfirm={deleteData.onConfirm}
+          title={`Eliminar ${deleteData.type}`}
+          description={`¿Estás seguro de que deseas eliminar este ${deleteData.type}? Esta acción no se puede deshacer.`}
           itemName={deleteData.item.name || deleteData.item.clientName || deleteData.item.email || 'este elemento'}
-          itemType={deleteData.type}
         />
       )}
     </div>

@@ -289,7 +289,7 @@ export function AgendaPage() {
                   </div>
                   <div className="space-y-2">
                     <Label htmlFor="event-type">Tipo de Actividad</Label>
-                    <Select value={newEvent.type} onValueChange={(value) => setNewEvent({...newEvent, type: value})}>
+                    <Select value={newEvent.type} onValueChange={(value: string) => setNewEvent({...newEvent, type: value})}>
                       <SelectTrigger>
                         <SelectValue />
                       </SelectTrigger>
@@ -369,7 +369,7 @@ export function AgendaPage() {
                 <div className="grid grid-cols-2 gap-4">
                   <div className="space-y-2">
                     <Label htmlFor="event-guide">Guía Asignado</Label>
-                    <Select value={newEvent.guide} onValueChange={(value) => setNewEvent({...newEvent, guide: value})}>
+                    <Select value={newEvent.guide} onValueChange={(value: string) => setNewEvent({...newEvent, guide: value})}>
                       <SelectTrigger>
                         <SelectValue placeholder="Selecciona un guía" />
                       </SelectTrigger>
@@ -383,7 +383,7 @@ export function AgendaPage() {
                   </div>
                   <div className="space-y-2">
                     <Label htmlFor="event-priority">Prioridad</Label>
-                    <Select value={newEvent.priority} onValueChange={(value) => setNewEvent({...newEvent, priority: value})}>
+                    <Select value={newEvent.priority} onValueChange={(value: string) => setNewEvent({...newEvent, priority: value})}>
                       <SelectTrigger>
                         <SelectValue />
                       </SelectTrigger>
@@ -755,7 +755,7 @@ export function AgendaPage() {
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="edit-type">Tipo de Actividad</Label>
-                  <Select value={selectedEvent.type} onValueChange={(value) => setSelectedEvent({...selectedEvent, type: value as any})}>
+                  <Select value={selectedEvent.type} onValueChange={(value: string) => setSelectedEvent({...selectedEvent, type: value as any})}>
                     <SelectTrigger>
                       <SelectValue />
                     </SelectTrigger>
@@ -834,7 +834,7 @@ export function AgendaPage() {
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <Label htmlFor="edit-guide">Guía Asignado</Label>
-                  <Select value={selectedEvent.guide} onValueChange={(value) => setSelectedEvent({...selectedEvent, guide: value})}>
+                  <Select value={selectedEvent.guide} onValueChange={(value: string) => setSelectedEvent({...selectedEvent, guide: value})}>
                     <SelectTrigger>
                       <SelectValue placeholder="Selecciona un guía" />
                     </SelectTrigger>
@@ -849,7 +849,7 @@ export function AgendaPage() {
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="edit-status">Estado</Label>
-                  <Select value={selectedEvent.status} onValueChange={(value) => setSelectedEvent({...selectedEvent, status: value as any})}>
+                  <Select value={selectedEvent.status} onValueChange={(value: string) => setSelectedEvent({...selectedEvent, status: value as any})}>
                     <SelectTrigger>
                       <SelectValue />
                     </SelectTrigger>
@@ -866,7 +866,7 @@ export function AgendaPage() {
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <Label htmlFor="edit-priority">Prioridad</Label>
-                  <Select value={selectedEvent.priority} onValueChange={(value) => setSelectedEvent({...selectedEvent, priority: value as any})}>
+                  <Select value={selectedEvent.priority} onValueChange={(value: string) => setSelectedEvent({...selectedEvent, priority: value as any})}>
                     <SelectTrigger>
                       <SelectValue />
                     </SelectTrigger>

@@ -52,7 +52,7 @@ import {
 import { Label } from './ui/label';
 import { Textarea } from './ui/textarea';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs';
-import { toast } from 'sonner@2.0.3';
+import { toast } from 'sonner';
 import { Switch } from './ui/switch';
 
 // Mock data de clientes
@@ -495,8 +495,10 @@ export function ClientsManagement() {
     const newClient = {
       id: (clients.length + 1).toString(),
       name: formData.name,
+      documentNumber: '',
       email: formData.email,
       phone: formData.phone,
+      address: formData.location,
       preferences: formData.preferences,
       experienceType: 'rural',
       frequencyLevel: 'Baja',
@@ -526,7 +528,9 @@ export function ClientsManagement() {
       phone: client.phone,
       preferences: client.preferences,
       location: client.location,
-      notes: client.notes
+      notes: client.notes,
+      password: '',
+      confirmPassword: ''
     });
     setIsEditModalOpen(true);
   };
@@ -546,7 +550,7 @@ export function ClientsManagement() {
     toast.success('Cliente actualizado correctamente');
     setIsEditModalOpen(false);
     setSelectedClient(null);
-    setFormData({ name: '', email: '', phone: '', preferences: '', location: '', notes: '' });
+    setFormData({ name: '', email: '', phone: '', preferences: '', location: '', notes: '', password: '', confirmPassword: '' });
   };
 
   // Eliminar cliente
@@ -683,7 +687,7 @@ export function ClientsManagement() {
                           <div className="flex items-center space-x-2">
                             <Switch
                               checked={client.isActive}
-                              onCheckedChange={(checked) => {
+                              onCheckedChange={(checked: boolean) => {
                                 setClients(clients.map(c => 
                                   c.id === client.id ? { ...c, isActive: checked } : c
                                 ));

@@ -8,13 +8,13 @@ export const mockUsers = [
   { id: '5', name: 'Sofia Herrera', email: 'sofia@occitours.com', role: 'advisor', status: 'Activo', joinDate: '2024-02-28', phone: '+57 300 789 1234' }
 ];
 
-export const mockPackages = [];
-export const mockBookings = [];
-export const mockFarms = [];
-export const mockRoutes = [];
-export const mockServices = [];
-export const mockTransport = [];
-export const mockSales = [];
+export const mockPackages: Array<{id: string; name: string; [key: string]: any}> = [];
+export const mockBookings: Array<any> = [];
+export const mockFarms: Array<any> = [];
+export const mockRoutes: Array<{id: string; name: string; status: string; [key: string]: any}> = [];
+export const mockServices: Array<{id: string; name: string; [key: string]: any}> = [];
+export const mockTransport: Array<any> = [];
+export const mockSales: Array<{totalAmount: number; [key: string]: any}> = [];
 
 export const mockRoles = [
   {

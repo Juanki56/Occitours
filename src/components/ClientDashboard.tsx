@@ -544,7 +544,7 @@ export function ClientDashboard() {
                       <div key={booking.id} className="p-4 bg-white border border-green-200 rounded-lg hover:shadow-md transition-shadow">
                         <div className="flex items-center justify-between mb-3">
                           <div>
-                            <h3 className="font-semibold text-lg text-green-800">{booking.tourName}</h3>
+                            <h3 className="font-semibold text-lg text-green-800">{booking.name}</h3>
                             <p className="text-sm text-muted-foreground">Guía: {booking.guide}</p>
                           </div>
                           <Badge className="bg-green-600 text-white">
@@ -893,13 +893,11 @@ export function ClientDashboard() {
       {/* Survey Modal */}
       {showSurvey && selectedTourForSurvey && (
         <SatisfactionSurvey
-          isOpen={showSurvey}
+          tourId={selectedTourForSurvey.id}
+          tourName={selectedTourForSurvey.tourName}
+          tourDate={selectedTourForSurvey.date}
+          guideName={selectedTourForSurvey.guide}
           onClose={() => {
-            setShowSurvey(false);
-            setSelectedTourForSurvey(null);
-          }}
-          tour={selectedTourForSurvey}
-          onSubmit={() => {
             setShowSurvey(false);
             setSelectedTourForSurvey(null);
           }}

@@ -84,7 +84,7 @@ import { Textarea } from './ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select';
 import { Switch } from './ui/switch';
 import { DashboardLayout, DashboardSection, DashboardGrid } from './DashboardLayout';
-import { toast } from 'sonner@2.0.3';
+import { toast } from 'sonner';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell, LineChart, Line, Area, AreaChart } from 'recharts';
 import {
   mockUsers,
@@ -487,7 +487,7 @@ export function AdvisorDashboardImproved() {
               >
                 <Switch
                   checked={item.status === 'Activo'}
-                  onCheckedChange={(checked) => {
+                  onCheckedChange={(checked: boolean) => {
                     const newStatus = checked ? 'Activo' : 'Inactivo';
                     toast.success(`Estado cambiado a ${newStatus}`);
                   }}
@@ -531,7 +531,7 @@ export function AdvisorDashboardImproved() {
               >
                 <Switch
                   checked={item.status === 'Activo'}
-                  onCheckedChange={(checked) => {
+                  onCheckedChange={(checked: boolean) => {
                     const newStatus = checked ? 'Activo' : 'Inactivo';
                     toast.success(`Estado cambiado a ${newStatus}`);
                   }}
@@ -1143,7 +1143,7 @@ export function AdvisorDashboardImproved() {
               <Label htmlFor="service-status">Estado *</Label>
               <Select 
                 value={formData.status || 'Activo'} 
-                onValueChange={(value) => setFormData({ ...formData, status: value })}
+                onValueChange={(value: string) => setFormData({ ...formData, status: value })}
               >
                 <SelectTrigger id="service-status">
                   <SelectValue placeholder="Selecciona el estado" />

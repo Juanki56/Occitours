@@ -28,7 +28,6 @@ import {
   Star,
   FileText,
   AlertTriangle,
-  Shield,
   Save,
   UserCheck,
   Settings
@@ -56,10 +55,50 @@ import { Checkbox } from './ui/checkbox';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from './ui/dialog';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from './ui/alert-dialog';
 import { Textarea } from './ui/textarea';
-import { toast } from 'sonner@2.0.3';
+import { toast } from 'sonner';
+
+// Interfaces
+interface Permission {
+  view: boolean;
+  create: boolean;
+  edit: boolean;
+  delete: boolean;
+  [key: string]: boolean; // Index signature para acceso dinámico
+}
+
+interface Permissions {
+  users: Permission;
+  tours: Permission;
+  bookings: Permission;
+  farms: Permission;
+  routes: Permission;
+  payments: Permission;
+  quotes: Permission;
+  reports: Permission;
+  settings: Permission;
+  roles: Permission;
+  [key: string]: Permission; // Index signature para acceso dinámico
+}
+
+interface Role {
+  id: number;
+  name: string;
+  description: string;
+  usersCount: number;
+  permissions: Permissions;
+}
+
+interface User {
+  id: string;
+  name: string;
+  email: string;
+  role: string;
+  status: string;
+  joinDate: string;
+}
 
 export function AdminDashboard() {
-  const { getAllUsers, updateUserRole } = useAuth();
+  const { getAllUsers, updateUserRole, register } = useAuth();
   const [activeTab, setActiveTab] = useState('overview');
   const [showRoleDialog, setShowRoleDialog] = useState(false);
   const [showAssignRoleDialog, setShowAssignRoleDialog] = useState(false);
@@ -67,21 +106,21 @@ export function AdminDashboard() {
   const [showDeleteConfirmDialog, setShowDeleteConfirmDialog] = useState(false);
   const [showPermissionsDialog, setShowPermissionsDialog] = useState(false);
   const [showChangeRoleDialog, setShowChangeRoleDialog] = useState(false);
-  const [selectedRole, setSelectedRole] = useState(null);
-  const [selectedUser, setSelectedUser] = useState(null);
-  const [editingRole, setEditingRole] = useState(null);
-  const [roleToDelete, setRoleToDelete] = useState(null);
-  const [roles, setRoles] = useState([]);
-  const [users, setUsers] = useState([]);
+  const [selectedRole, setSelectedRole] = useState<Role | null>(null);
+  const [selectedUser, setSelectedUser] = useState<User | null>(null);
+  const [editingRole, setEditingRole] = useState<Role | null>(null);
+  const [roleToDelete, setRoleToDelete] = useState<Role | null>(null);
+  const [roles, setRoles] = useState<Role[]>([]);
+  const [users, setUsers] = useState<User[]>([]);
   const [rolesFilter, setRolesFilter] = useState('');
-  const [newRole, setNewRole] = useState({
+  const [newRole, setNewRole] = useState<Partial<Role>>({
     name: '',
     description: '',
-    permissions: {}
+    permissions: {} as Permissions
   });
   const [selectedAssignUser, setSelectedAssignUser] = useState('');
   const [selectedAssignRole, setSelectedAssignRole] = useState('');
-  const [changeRoleUser, setChangeRoleUser] = useState(null);
+  const [changeRoleUser, setChangeRoleUser] = useState<User | null>(null);
   const [newUserRole, setNewUserRole] = useState('');
 
   // States for different creation modals
@@ -128,7 +167,7 @@ export function AdminDashboard() {
     name: '',
     location: '',
     capacity: '',
-    services: [],
+    services: [] as string[],
     description: '',
     owner: '',
     image: ''
@@ -262,7 +301,7 @@ export function AdminDashboard() {
   ];
 
   // Mock data for roles and permissions
-  const mockRoles = [
+  const mockRoles: Role[] = [
     { 
       id: 1, 
       name: 'Administrador', 
@@ -272,12 +311,12 @@ export function AdminDashboard() {
         users: { view: true, create: true, edit: true, delete: true },
         tours: { view: true, create: true, edit: true, delete: true },
         bookings: { view: true, create: true, edit: true, delete: true },
-        analytics: { view: true, create: false, edit: false, delete: false },
         farms: { view: true, create: true, edit: true, delete: true },
         routes: { view: true, create: true, edit: true, delete: true },
-        transport: { view: true, create: true, edit: true, delete: true },
-        sales: { view: true, create: true, edit: true, delete: true },
-        employees: { view: true, create: true, edit: true, delete: true },
+        payments: { view: true, create: true, edit: true, delete: true },
+        quotes: { view: true, create: true, edit: true, delete: true },
+        reports: { view: true, create: false, edit: false, delete: false },
+        settings: { view: true, create: true, edit: true, delete: true },
         roles: { view: true, create: true, edit: true, delete: true }
       }
     },
@@ -290,11 +329,12 @@ export function AdminDashboard() {
         users: { view: true, create: false, edit: false, delete: false },
         tours: { view: true, create: false, edit: false, delete: false },
         bookings: { view: true, create: true, edit: true, delete: false },
-        analytics: { view: true, create: false, edit: false, delete: false },
         farms: { view: true, create: false, edit: false, delete: false },
         routes: { view: true, create: false, edit: false, delete: false },
-        transport: { view: true, create: false, edit: false, delete: false },
-        sales: { view: true, create: true, edit: true, delete: false },
+        payments: { view: true, create: true, edit: true, delete: false },
+        quotes: { view: true, create: true, edit: true, delete: false },
+        reports: { view: true, create: false, edit: false, delete: false },
+        settings: { view: false, create: false, edit: false, delete: false },
         roles: { view: false, create: false, edit: false, delete: false }
       }
     },
@@ -307,11 +347,12 @@ export function AdminDashboard() {
         users: { view: false, create: false, edit: false, delete: false },
         tours: { view: true, create: false, edit: true, delete: false },
         bookings: { view: true, create: false, edit: true, delete: false },
-        analytics: { view: false, create: false, edit: false, delete: false },
         farms: { view: true, create: false, edit: false, delete: false },
         routes: { view: true, create: false, edit: true, delete: false },
-        transport: { view: true, create: false, edit: false, delete: false },
-        sales: { view: false, create: false, edit: false, delete: false },
+        payments: { view: true, create: false, edit: false, delete: false },
+        quotes: { view: false, create: false, edit: false, delete: false },
+        reports: { view: false, create: false, edit: false, delete: false },
+        settings: { view: false, create: false, edit: false, delete: false },
         roles: { view: false, create: false, edit: false, delete: false }
       }
     },
@@ -324,11 +365,12 @@ export function AdminDashboard() {
         users: { view: false, create: false, edit: false, delete: false },
         tours: { view: true, create: false, edit: false, delete: false },
         bookings: { view: true, create: true, edit: false, delete: false },
-        analytics: { view: false, create: false, edit: false, delete: false },
         farms: { view: true, create: false, edit: false, delete: false },
         routes: { view: true, create: false, edit: false, delete: false },
-        transport: { view: false, create: false, edit: false, delete: false },
-        sales: { view: true, create: false, edit: false, delete: false },
+        payments: { view: true, create: false, edit: false, delete: false },
+        quotes: { view: true, create: false, edit: false, delete: false },
+        reports: { view: false, create: false, edit: false, delete: false },
+        settings: { view: false, create: false, edit: false, delete: false },
         roles: { view: false, create: false, edit: false, delete: false }
       }
     }
@@ -561,24 +603,24 @@ export function AdminDashboard() {
 
   // Functions for role management
   const handleCreateRole = () => {
-    if (!newRole.name.trim()) return;
+    if (!newRole.name?.trim()) return;
     
     const roleId = Date.now();
-    const roleToAdd = {
+    const roleToAdd: Role = {
       id: roleId,
       name: newRole.name,
-      description: newRole.description,
+      description: newRole.description || '',
       usersCount: 0,
-      permissions: newRole.permissions
+      permissions: newRole.permissions as Permissions
     };
     
     setRoles(prevRoles => [...prevRoles, roleToAdd]);
-    setNewRole({ name: '', description: '', permissions: {} });
+    setNewRole({ name: '', description: '', permissions: {} as Permissions });
     setShowRoleDialog(false);
     toast.success(`Rol "${roleToAdd.name}" creado exitosamente`);
   };
 
-  const handleEditRole = (role) => {
+  const handleEditRole = (role: Role) => {
     setEditingRole({
       ...role,
       permissions: { ...role.permissions }
@@ -599,7 +641,7 @@ export function AdminDashboard() {
     setShowEditRoleDialog(false);
   };
 
-  const handleDeleteRole = (role) => {
+  const handleDeleteRole = (role: Role) => {
     setRoleToDelete(role);
     setShowDeleteConfirmDialog(true);
   };
@@ -620,14 +662,14 @@ export function AdminDashboard() {
     const selectedRoleData = roles.find(r => r.id.toString() === selectedAssignRole);
     
     // Map display role names to auth system role keys
-    const roleMapping = {
+    const roleMapping: Record<string, string> = {
       'Administrador': 'admin',
       'Asesor': 'advisor',
       'Guía Turístico': 'guide',
       'Cliente': 'client'
     };
     
-    const newAuthRole = roleMapping[selectedRoleData?.name];
+    const newAuthRole = selectedRoleData?.name ? roleMapping[selectedRoleData.name] : undefined;
     
     if (!newAuthRole || !selectedUserData) {
       toast.error('Error: Datos de usuario o rol no válidos');
@@ -678,7 +720,7 @@ export function AdminDashboard() {
     setShowAssignRoleDialog(false);
   };
 
-  const handleChangeUserRole = (user) => {
+  const handleChangeUserRole = (user: User) => {
     setChangeRoleUser(user);
     setNewUserRole('');
     setShowChangeRoleDialog(true);
@@ -691,14 +733,14 @@ export function AdminDashboard() {
     const oldRoleName = changeRoleUser.role;
     
     // Map display role names to auth system role keys
-    const roleMapping = {
+    const roleMapping: Record<string, string> = {
       'Administrador': 'admin',
       'Asesor': 'advisor',
       'Guía Turístico': 'guide',
       'Cliente': 'client'
     };
     
-    const newAuthRole = roleMapping[newRoleData?.name];
+    const newAuthRole = newRoleData?.name ? roleMapping[newRoleData.name] : undefined;
     
     if (!newAuthRole) {
       toast.error('Error: Rol no válido');
@@ -748,7 +790,7 @@ export function AdminDashboard() {
     setShowChangeRoleDialog(false);
   };
 
-  const handleShowPermissions = (role) => {
+  const handleShowPermissions = (role: Role) => {
     setSelectedRole(role);
     setShowPermissionsDialog(true);
   };
@@ -943,16 +985,16 @@ export function AdminDashboard() {
     }
   };
 
-  const handlePermissionChange = (permissionKey, action, checked, isEditing = false) => {
+  const handlePermissionChange = (permissionKey: keyof Permissions, action: keyof Permission, checked: boolean, isEditing = false) => {
     const targetRole = isEditing ? editingRole : newRole;
     const setter = isEditing ? setEditingRole : setNewRole;
     
-    setter(prev => ({
+    setter((prev: any) => ({
       ...prev,
       permissions: {
         ...prev.permissions,
         [permissionKey]: {
-          ...prev.permissions[permissionKey],
+          ...prev.permissions?.[permissionKey],
           [action]: checked
         }
       }
@@ -2224,8 +2266,8 @@ export function AdminDashboard() {
                                 <div key={action} className="flex items-center space-x-2">
                                   <Checkbox 
                                     id={`${permission.key}-${action}`}
-                                    checked={newRole.permissions[permission.key]?.[action] || false}
-                                    onCheckedChange={(checked) => handlePermissionChange(permission.key, action, checked)}
+                                    checked={newRole.permissions?.[permission.key]?.[action] || false}
+                                    onCheckedChange={(checked: boolean) => handlePermissionChange(permission.key as keyof Permissions, action, checked)}
                                   />
                                   <Label 
                                     htmlFor={`${permission.key}-${action}`}
@@ -2250,7 +2292,7 @@ export function AdminDashboard() {
                       <Button 
                         className="bg-green-600 hover:bg-green-700"
                         onClick={handleCreateRole}
-                        disabled={!newRole.name.trim()}
+                        disabled={!newRole.name?.trim()}
                       >
                         <Save className="w-4 h-4 mr-2" />
                         Crear Rol
@@ -2279,7 +2321,7 @@ export function AdminDashboard() {
                             placeholder="Ej: Supervisor de Tours" 
                             className="mt-1"
                             value={editingRole.name}
-                            onChange={(e) => setEditingRole(prev => ({ ...prev, name: e.target.value }))}
+                            onChange={(e) => setEditingRole(prev => prev ? ({ ...prev, name: e.target.value }) : null)}
                           />
                         </div>
                         <div>
@@ -2289,7 +2331,7 @@ export function AdminDashboard() {
                             placeholder="Descripción breve del rol" 
                             className="mt-1"
                             value={editingRole.description}
-                            onChange={(e) => setEditingRole(prev => ({ ...prev, description: e.target.value }))}
+                            onChange={(e) => setEditingRole(prev => prev ? ({ ...prev, description: e.target.value }) : null)}
                           />
                         </div>
                       </div>
@@ -2311,7 +2353,7 @@ export function AdminDashboard() {
                                     <Checkbox 
                                       id={`edit-${permission.key}-${action}`}
                                       checked={editingRole.permissions[permission.key]?.[action] || false}
-                                      onCheckedChange={(checked) => handlePermissionChange(permission.key, action, checked, true)}
+                                      onCheckedChange={(checked: boolean) => handlePermissionChange(permission.key as keyof Permissions, action, checked, true)}
                                     />
                                     <Label 
                                       htmlFor={`edit-${permission.key}-${action}`}
@@ -2731,7 +2773,7 @@ export function AdminDashboard() {
             </div>
             <div>
               <Label htmlFor="user-role">Rol Inicial</Label>
-              <Select value={newUser.role} onValueChange={(value) => setNewUser(prev => ({ ...prev, role: value }))}>
+              <Select value={newUser.role} onValueChange={(value: string) => setNewUser(prev => ({ ...prev, role: value }))}>
                 <SelectTrigger>
                   <SelectValue />
                 </SelectTrigger>
@@ -2808,7 +2850,7 @@ export function AdminDashboard() {
             </div>
             <div>
               <Label htmlFor="tour-difficulty">Dificultad</Label>
-              <Select value={newTour.difficulty} onValueChange={(value) => setNewTour(prev => ({ ...prev, difficulty: value }))}>
+              <Select value={newTour.difficulty} onValueChange={(value: string) => setNewTour(prev => ({ ...prev, difficulty: value }))}>
                 <SelectTrigger>
                   <SelectValue />
                 </SelectTrigger>
@@ -2884,7 +2926,7 @@ export function AdminDashboard() {
             </div>
             <div>
               <Label htmlFor="booking-tour">Tour Seleccionado *</Label>
-              <Select value={newBooking.tourId} onValueChange={(value) => setNewBooking(prev => ({ ...prev, tourId: value }))}>
+              <Select value={newBooking.tourId} onValueChange={(value: string) => setNewBooking(prev => ({ ...prev, tourId: value }))}>
                 <SelectTrigger>
                   <SelectValue placeholder="Selecciona un tour" />
                 </SelectTrigger>
@@ -3000,7 +3042,7 @@ export function AdminDashboard() {
                     <Checkbox
                       id={`farm-service-${service}`}
                       checked={newFarm.services.includes(service)}
-                      onCheckedChange={(checked) => {
+                      onCheckedChange={(checked: boolean) => {
                         if (checked) {
                           setNewFarm(prev => ({ ...prev, services: [...prev.services, service] }));
                         } else {
@@ -3067,7 +3109,7 @@ export function AdminDashboard() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
                 <Label htmlFor="route-difficulty">Dificultad</Label>
-                <Select value={newRoute.difficulty} onValueChange={(value) => setNewRoute(prev => ({ ...prev, difficulty: value }))}>
+                <Select value={newRoute.difficulty} onValueChange={(value: string) => setNewRoute(prev => ({ ...prev, difficulty: value }))}>
                   <SelectTrigger>
                     <SelectValue />
                   </SelectTrigger>
@@ -3090,7 +3132,7 @@ export function AdminDashboard() {
             </div>
             <div>
               <Label htmlFor="route-guide">Guía Asignado</Label>
-              <Select value={newRoute.assignedGuide} onValueChange={(value) => setNewRoute(prev => ({ ...prev, assignedGuide: value }))}>
+              <Select value={newRoute.assignedGuide} onValueChange={(value: string) => setNewRoute(prev => ({ ...prev, assignedGuide: value }))}>
                 <SelectTrigger>
                   <SelectValue placeholder="Selecciona un guía" />
                 </SelectTrigger>
@@ -3180,7 +3222,7 @@ export function AdminDashboard() {
               </div>
               <div>
                 <Label htmlFor="quote-service-type">Tipo de Servicio</Label>
-                <Select value={newQuote.serviceType} onValueChange={(value) => setNewQuote(prev => ({ ...prev, serviceType: value }))}>
+                <Select value={newQuote.serviceType} onValueChange={(value: string) => setNewQuote(prev => ({ ...prev, serviceType: value }))}>
                   <SelectTrigger>
                     <SelectValue />
                   </SelectTrigger>
@@ -3226,7 +3268,7 @@ export function AdminDashboard() {
               </div>
               <div>
                 <Label htmlFor="quote-priority">Prioridad</Label>
-                <Select value={newQuote.priority} onValueChange={(value) => setNewQuote(prev => ({ ...prev, priority: value }))}>
+                <Select value={newQuote.priority} onValueChange={(value: string) => setNewQuote(prev => ({ ...prev, priority: value }))}>
                   <SelectTrigger>
                     <SelectValue />
                   </SelectTrigger>
@@ -3296,7 +3338,7 @@ export function AdminDashboard() {
               </div>
               <div>
                 <Label htmlFor="payment-quote">Cotización Relacionada</Label>
-                <Select value={newPayment.quoteId} onValueChange={(value) => setNewPayment(prev => ({ ...prev, quoteId: value }))}>
+                <Select value={newPayment.quoteId} onValueChange={(value: string) => setNewPayment(prev => ({ ...prev, quoteId: value }))}>
                   <SelectTrigger>
                     <SelectValue placeholder="Selecciona una cotización" />
                   </SelectTrigger>
@@ -3324,7 +3366,7 @@ export function AdminDashboard() {
               </div>
               <div>
                 <Label htmlFor="payment-method">Método de Pago</Label>
-                <Select value={newPayment.paymentMethod} onValueChange={(value) => setNewPayment(prev => ({ ...prev, paymentMethod: value }))}>
+                <Select value={newPayment.paymentMethod} onValueChange={(value: string) => setNewPayment(prev => ({ ...prev, paymentMethod: value }))}>
                   <SelectTrigger>
                     <SelectValue />
                   </SelectTrigger>
@@ -3360,7 +3402,7 @@ export function AdminDashboard() {
               </div>
               <div>
                 <Label htmlFor="payment-status">Estado</Label>
-                <Select value={newPayment.status} onValueChange={(value) => setNewPayment(prev => ({ ...prev, status: value }))}>
+                <Select value={newPayment.status} onValueChange={(value: string) => setNewPayment(prev => ({ ...prev, status: value }))}>
                   <SelectTrigger>
                     <SelectValue />
                   </SelectTrigger>

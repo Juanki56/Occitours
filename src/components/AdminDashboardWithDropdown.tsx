@@ -97,7 +97,7 @@ import { Textarea } from './ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from './ui/collapsible';
 import { DashboardLayout, DashboardSection, DashboardGrid } from './DashboardLayout';
-import { toast } from 'sonner@2.0.3';
+import { toast } from 'sonner';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell, LineChart, Line, Area, AreaChart } from 'recharts';
 import {
   mockUsers,
@@ -127,6 +127,26 @@ import { ProviderTypeManagement } from './ProviderTypeManagement';
 import { RoutesManagement } from './RoutesManagement';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs';
 
+// Types
+interface Route {
+  id: string;
+  name: string;
+  status: string;
+  [key: string]: any;
+}
+
+interface Package {
+  id: string;
+  name: string;
+  [key: string]: any;
+}
+
+interface Service {
+  id: string;
+  name: string;
+  [key: string]: any;
+}
+
 export function AdminDashboardWithDropdown() {
   const { getAllUsers, updateUserRole, adminActiveTab, setAdminActiveTab } = useAuth();
   const [activeTab, setActiveTab] = useState(adminActiveTab);
@@ -141,13 +161,13 @@ export function AdminDashboardWithDropdown() {
   const itemsPerPage = 10;
   
   // Estado local para usuarios para manejar actualizaciones reactivas
-  const [localUsers, setLocalUsers] = useState(mockUsers);
+  const [localUsers, setLocalUsers] = useState<any[]>(mockUsers);
   
   // Estado local para roles para manejar actualizaciones reactivas
-  const [localRoles, setLocalRoles] = useState(mockRoles);
+  const [localRoles, setLocalRoles] = useState<any[]>(mockRoles);
 
   // Estado local para rutas para manejar actualizaciones reactivas
-  const [localRoutes, setLocalRoutes] = useState(mockRoutes);
+  const [localRoutes, setLocalRoutes] = useState<Route[]>(mockRoutes);
 
   // Sync activeTab with context
   useEffect(() => {
@@ -760,7 +780,7 @@ export function AdminDashboardWithDropdown() {
               <div className="flex items-center gap-2">
                 <Switch
                   checked={item.status === 'Activa'}
-                  onCheckedChange={(checked) => {
+                  onCheckedChange={(checked: boolean) => {
                     const newStatus = checked ? 'Activa' : 'Inactiva';
                     setLocalRoutes(prev => prev.map(r => 
                       r.id === item.id ? { ...r, status: newStatus } : r
@@ -818,7 +838,7 @@ export function AdminDashboardWithDropdown() {
               <div className="flex items-center gap-2">
                 <Switch
                   checked={item.status === 'Activo'}
-                  onCheckedChange={(checked) => {
+                  onCheckedChange={(checked: boolean) => {
                     const newStatus = checked ? 'Activo' : 'Inactivo';
                     toast.success(`Estado cambiado a ${newStatus}`);
                   }}
@@ -1036,7 +1056,7 @@ export function AdminDashboardWithDropdown() {
                 </div>
                 <div>
                   <Label htmlFor="role">Rol</Label>
-                  <Select value={formData.role || ''} onValueChange={(value) => setFormData({...formData, role: value})}>
+                  <Select value={formData.role || ''} onValueChange={(value: string) => setFormData({...formData, role: value})}>
                     <SelectTrigger>
                       <SelectValue placeholder="Seleccionar rol" />
                     </SelectTrigger>
@@ -1050,7 +1070,7 @@ export function AdminDashboardWithDropdown() {
                 </div>
                 <div>
                   <Label htmlFor="status">Estado</Label>
-                  <Select value={formData.status || 'Activo'} onValueChange={(value) => setFormData({...formData, status: value})}>
+                  <Select value={formData.status || 'Activo'} onValueChange={(value: string) => setFormData({...formData, status: value})}>
                     <SelectTrigger>
                       <SelectValue placeholder="Seleccionar estado" />
                     </SelectTrigger>
@@ -1062,7 +1082,7 @@ export function AdminDashboardWithDropdown() {
                 </div>
                 <div>
                   <Label htmlFor="documentType">Tipo de Documento</Label>
-                  <Select value={formData.documentType || ''} onValueChange={(value) => setFormData({...formData, documentType: value})}>
+                  <Select value={formData.documentType || ''} onValueChange={(value: string) => setFormData({...formData, documentType: value})}>
                     <SelectTrigger>
                       <SelectValue placeholder="Seleccionar tipo" />
                     </SelectTrigger>
@@ -1131,7 +1151,7 @@ export function AdminDashboardWithDropdown() {
                 </div>
                 <div>
                   <Label htmlFor="guide">Guía Asignado</Label>
-                  <Select value={formData.guide || ''} onValueChange={(value) => setFormData({...formData, guide: value})}>
+                  <Select value={formData.guide || ''} onValueChange={(value: string) => setFormData({...formData, guide: value})}>
                     <SelectTrigger>
                       <SelectValue placeholder="Seleccionar guía" />
                     </SelectTrigger>
@@ -1143,7 +1163,7 @@ export function AdminDashboardWithDropdown() {
                 </div>
                 <div>
                   <Label htmlFor="difficulty">Dificultad</Label>
-                  <Select value={formData.difficulty || ''} onValueChange={(value) => setFormData({...formData, difficulty: value})}>
+                  <Select value={formData.difficulty || ''} onValueChange={(value: string) => setFormData({...formData, difficulty: value})}>
                     <SelectTrigger>
                       <SelectValue placeholder="Seleccionar dificultad" />
                     </SelectTrigger>
@@ -1156,7 +1176,7 @@ export function AdminDashboardWithDropdown() {
                 </div>
                 <div>
                   <Label htmlFor="category">Categoría</Label>
-                  <Select value={formData.category || ''} onValueChange={(value) => setFormData({...formData, category: value})}>
+                  <Select value={formData.category || ''} onValueChange={(value: string) => setFormData({...formData, category: value})}>
                     <SelectTrigger>
                       <SelectValue placeholder="Seleccionar categoría" />
                     </SelectTrigger>
@@ -1194,7 +1214,7 @@ export function AdminDashboardWithDropdown() {
                 </div>
                 <div>
                   <Label htmlFor="difficulty">Dificultad</Label>
-                  <Select value={formData.difficulty || ''} onValueChange={(value) => setFormData({...formData, difficulty: value})}>
+                  <Select value={formData.difficulty || ''} onValueChange={(value: string) => setFormData({...formData, difficulty: value})}>
                     <SelectTrigger>
                       <SelectValue placeholder="Seleccionar dificultad" />
                     </SelectTrigger>
@@ -1234,7 +1254,7 @@ export function AdminDashboardWithDropdown() {
                 </div>
                 <div>
                   <Label htmlFor="terrain">Terreno</Label>
-                  <Select value={formData.terrain || ''} onValueChange={(value) => setFormData({...formData, terrain: value})}>
+                  <Select value={formData.terrain || ''} onValueChange={(value: string) => setFormData({...formData, terrain: value})}>
                     <SelectTrigger>
                       <SelectValue placeholder="Tipo de terreno" />
                     </SelectTrigger>
@@ -1268,7 +1288,7 @@ export function AdminDashboardWithDropdown() {
                 </div>
                 <div>
                   <Label htmlFor="guide">Guía Asignado</Label>
-                  <Select value={formData.guide || ''} onValueChange={(value) => setFormData({...formData, guide: value})}>
+                  <Select value={formData.guide || ''} onValueChange={(value: string) => setFormData({...formData, guide: value})}>
                     <SelectTrigger>
                       <SelectValue placeholder="Seleccionar guía" />
                     </SelectTrigger>
@@ -1339,7 +1359,7 @@ export function AdminDashboardWithDropdown() {
                 </div>
                 <div>
                   <Label htmlFor="packageName">Paquete</Label>
-                  <Select value={formData.packageName || ''} onValueChange={(value) => setFormData({...formData, packageName: value})}>
+                  <Select value={formData.packageName || ''} onValueChange={(value: string) => setFormData({...formData, packageName: value})}>
                     <SelectTrigger>
                       <SelectValue placeholder="Seleccionar paquete" />
                     </SelectTrigger>
@@ -1390,7 +1410,7 @@ export function AdminDashboardWithDropdown() {
                 </div>
                 <div>
                   <Label htmlFor="paymentMethod">Método de Pago</Label>
-                  <Select value={formData.paymentMethod || ''} onValueChange={(value) => setFormData({...formData, paymentMethod: value})}>
+                  <Select value={formData.paymentMethod || ''} onValueChange={(value: string) => setFormData({...formData, paymentMethod: value})}>
                     <SelectTrigger>
                       <SelectValue placeholder="Seleccionar método" />
                     </SelectTrigger>
@@ -1538,7 +1558,7 @@ export function AdminDashboardWithDropdown() {
                 </div>
                 <div>
                   <Label htmlFor="serviceType">Tipo de Servicio</Label>
-                  <Select value={formData.serviceType || ''} onValueChange={(value) => setFormData({...formData, serviceType: value})}>
+                  <Select value={formData.serviceType || ''} onValueChange={(value: string) => setFormData({...formData, serviceType: value})}>
                     <SelectTrigger>
                       <SelectValue placeholder="Seleccionar tipo" />
                     </SelectTrigger>
@@ -1580,7 +1600,7 @@ export function AdminDashboardWithDropdown() {
                 </div>
                 <div>
                   <Label htmlFor="paymentMethod">Método de Pago</Label>
-                  <Select value={formData.paymentMethod || ''} onValueChange={(value) => setFormData({...formData, paymentMethod: value})}>
+                  <Select value={formData.paymentMethod || ''} onValueChange={(value: string) => setFormData({...formData, paymentMethod: value})}>
                     <SelectTrigger>
                       <SelectValue placeholder="Seleccionar método" />
                     </SelectTrigger>
@@ -1612,7 +1632,7 @@ export function AdminDashboardWithDropdown() {
                 </div>
                 <div>
                   <Label htmlFor="advisor">Asesor</Label>
-                  <Select value={formData.advisor || ''} onValueChange={(value) => setFormData({...formData, advisor: value})}>
+                  <Select value={formData.advisor || ''} onValueChange={(value: string) => setFormData({...formData, advisor: value})}>
                     <SelectTrigger>
                       <SelectValue placeholder="Seleccionar asesor" />
                     </SelectTrigger>
@@ -1643,7 +1663,7 @@ export function AdminDashboardWithDropdown() {
 
             <div>
               <Label htmlFor="status">Estado</Label>
-              <Select value={formData.status || ''} onValueChange={(value) => setFormData({...formData, status: value})}>
+              <Select value={formData.status || ''} onValueChange={(value: string) => setFormData({...formData, status: value})}>
                 <SelectTrigger>
                   <SelectValue placeholder="Seleccionar estado" />
                 </SelectTrigger>

@@ -48,7 +48,7 @@ import {
 } from './ui/select';
 import { Label } from './ui/label';
 import { Textarea } from './ui/textarea';
-import { toast } from 'sonner@2.0.3';
+import { toast } from 'sonner';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -217,7 +217,7 @@ export function ProviderPaymentManagement() {
   };
 
   const getMethodBadge = (metodo: string) => {
-    const colors = {
+    const colors: { [key: string]: string } = {
       'Transferencia': 'bg-blue-100 text-blue-700',
       'Efectivo': 'bg-green-100 text-green-700',
       'Cheque': 'bg-purple-100 text-purple-700',
@@ -671,7 +671,7 @@ export function ProviderPaymentManagement() {
                 <Label htmlFor="metodoPago">Método de Pago *</Label>
                 <Select
                   value={formData.metodoPago}
-                  onValueChange={(value) => setFormData({ ...formData, metodoPago: value })}
+                  onValueChange={(value: string) => setFormData({ ...formData, metodoPago: value })}
                 >
                   <SelectTrigger>
                     <SelectValue />
@@ -802,7 +802,7 @@ export function ProviderPaymentManagement() {
                 <Label htmlFor="edit-metodoPago">Método de Pago *</Label>
                 <Select
                   value={formData.metodoPago}
-                  onValueChange={(value) => setFormData({ ...formData, metodoPago: value })}
+                  onValueChange={(value: string) => setFormData({ ...formData, metodoPago: value })}
                 >
                   <SelectTrigger>
                     <SelectValue />

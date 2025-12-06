@@ -230,7 +230,7 @@ export function CreateBookingForm({
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="space-y-2">
                 <Label htmlFor="tourId">Seleccionar Tour *</Label>
-                <Select value={formData.tourId} onValueChange={(value) => handleInputChange('tourId', value)}>
+                <Select value={formData.tourId} onValueChange={(value: string) => handleInputChange('tourId', value)}>
                   <SelectTrigger>
                     <SelectValue placeholder="Elige un tour" />
                   </SelectTrigger>

@@ -90,7 +90,7 @@ interface Sale {
   saleType: string;
   amount: number;
   date: string;
-  status: 'Pagado' | 'Pendiente' | 'Anulado';
+  status: 'Pagado' | 'Pendiente' | 'Anulado' | 'Abono' | 'Cotización';
   mainService?: Route | Farm;
   additionalServices: Service[];
   paymentMethod: string;
@@ -676,10 +676,12 @@ function SalesListView({
   };
 
   const getStatusBadge = (status: Sale['status']) => {
-    const styles = {
+    const styles: { [key: string]: string } = {
       Pagado: 'bg-green-100 text-green-700 border-green-200',
       Pendiente: 'bg-yellow-100 text-yellow-700 border-yellow-200',
-      Anulado: 'bg-red-100 text-red-700 border-red-200'
+      Anulado: 'bg-red-100 text-red-700 border-red-200',
+      Abono: 'bg-blue-100 text-blue-700 border-blue-200',
+      'Cotización': 'bg-purple-100 text-purple-700 border-purple-200'
     };
     return styles[status];
   };
@@ -1523,10 +1525,12 @@ function SaleDetailView({ sale, onBack, onCancel, userRole = 'admin' }: SaleDeta
   };
 
   const getStatusBadge = (status: Sale['status']) => {
-    const styles = {
+    const styles: { [key: string]: string } = {
       Pagado: 'bg-green-100 text-green-700 border-green-200',
       Pendiente: 'bg-yellow-100 text-yellow-700 border-yellow-200',
-      Anulado: 'bg-red-100 text-red-700 border-red-200'
+      Anulado: 'bg-red-100 text-red-700 border-red-200',
+      Abono: 'bg-blue-100 text-blue-700 border-blue-200',
+      'Cotización': 'bg-purple-100 text-purple-700 border-purple-200'
     };
     return styles[status];
   };

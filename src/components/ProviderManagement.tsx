@@ -929,7 +929,7 @@ function ProviderFormView({
                 </Label>
                 <Select 
                   value={formData.providerTypeId} 
-                  onValueChange={(value) => setFormData({ ...formData, providerTypeId: value })}
+                  onValueChange={(value: string) => setFormData({ ...formData, providerTypeId: value })}
                 >
                   <SelectTrigger className={`mt-1 border-green-200 focus:border-green-500 ${errors.providerTypeId ? 'border-red-500' : ''}`}>
                     <SelectValue placeholder="Selecciona un tipo" />

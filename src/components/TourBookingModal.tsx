@@ -9,7 +9,7 @@ import { Badge } from './ui/badge';
 import { Label } from './ui/label';
 import { Separator } from './ui/separator';
 import { Checkbox } from './ui/checkbox';
-import { toast } from 'sonner@2.0.3';
+import { toast } from 'sonner';
 
 interface Restaurant {
   id: number;
@@ -249,7 +249,7 @@ export function TourBookingModal({ isOpen, onClose, tour, type = 'ruta', availab
                   
                   <div className="space-y-2">
                     <Label htmlFor="participants">Número de Participantes *</Label>
-                    <Select onValueChange={(value) => handleInputChange('participants', parseInt(value))}>
+                    <Select onValueChange={(value: string) => handleInputChange('participants', parseInt(value))}>
                       <SelectTrigger>
                         <SelectValue placeholder="Seleccionar" />
                       </SelectTrigger>
@@ -508,7 +508,7 @@ export function TourBookingModal({ isOpen, onClose, tour, type = 'ruta', availab
 
                 <div className="space-y-4">
                   <h5 className="font-medium">Método de Pago</h5>
-                  <Select onValueChange={(value) => handleInputChange('paymentMethod', value)}>
+                  <Select onValueChange={(value: string) => handleInputChange('paymentMethod', value)}>
                     <SelectTrigger>
                       <SelectValue placeholder="Seleccionar método de pago" />
                     </SelectTrigger>

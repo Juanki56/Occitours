@@ -54,7 +54,7 @@ import { Label } from './ui/label';
 import { Textarea } from './ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select';
 import { Separator } from './ui/separator';
-import { toast } from 'sonner@2.0.3';
+import { toast } from 'sonner';
 import { mockRoutes } from '../utils/adminMockData';
 import { ImageWithFallback } from './figma/ImageWithFallback';
 
@@ -121,7 +121,7 @@ export function RoutesManagement({ userRole = 'admin' }: RoutesManagementProps) 
   );
 
   const getDifficultyBadge = (difficulty: string) => {
-    const colors = {
+    const colors: { [key: string]: string } = {
       'Fácil': 'bg-green-100 text-green-700 border-green-200',
       'Moderado': 'bg-yellow-100 text-yellow-700 border-yellow-200',
       'Difícil': 'bg-red-100 text-red-700 border-red-200'
@@ -562,7 +562,7 @@ export function RoutesManagement({ userRole = 'admin' }: RoutesManagementProps) 
                   <Label htmlFor="difficulty">Dificultad *</Label>
                   <Select
                     value={formData.difficulty}
-                    onValueChange={(value) => setFormData({ ...formData, difficulty: value })}
+                    onValueChange={(value: string) => setFormData({ ...formData, difficulty: value })}
                   >
                     <SelectTrigger>
                       <SelectValue />
@@ -702,7 +702,7 @@ export function RoutesManagement({ userRole = 'admin' }: RoutesManagementProps) 
                   <Label htmlFor="edit-difficulty">Dificultad *</Label>
                   <Select
                     value={formData.difficulty}
-                    onValueChange={(value) => setFormData({ ...formData, difficulty: value })}
+                    onValueChange={(value: string) => setFormData({ ...formData, difficulty: value })}
                   >
                     <SelectTrigger>
                       <SelectValue />
